@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Problem Reporter</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Campus Problem Reporter</span>
+        <h1>Raise campus issues, rally support, and speed up fixes.</h1>
+        <p>Report leaks, outages, cleanliness issues, and infrastructure problems. Every upvote helps campus operations prioritize what matters most.</p>
+      </div>
+
+      <div class="hero-highlights">
+        <span class="hero-pill">Live local first: data saved in your browser</span>
+        <span class="hero-pill">Upload photos for faster action</span>
+        <span class="hero-pill">Filter, search, and sort in one place</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Total reports</span>
+          <strong id="stats-total">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Top supported</span>
+          <strong id="stats-top">No issues yet</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Resolved</span>
+          <strong id="stats-resolved">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel form-panel">
+      <div class="panel-header">
+        <h2>Report a campus problem</h2>
+        <p>Share the issue quickly with a title, category, and clear description.</p>
+      </div>
+      <form id="issue-form" class="issue-form">
+        <div class="field-group">
+          <label for="issue-title">Title</label>
+          <input id="issue-title" name="title" type="text" placeholder="Broken bench near Block A" required />
+        </div>
+
+        <div class="field-grid">
+          <div class="field-group">
+            <label for="issue-category">Category</label>
+            <select id="issue-category" name="category" required>
+              <option value="">Select category</option>
+              <option>Water</option>
+              <option>Electricity</option>
+              <option>Infrastructure</option>
+              <option>Cleanliness</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="issue-image">Image (optional)</label>
+            <input id="issue-image" name="image" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="issue-description">Description</label>
+          <textarea id="issue-description" name="description" rows="4" placeholder="Describe what is wrong and where the issue is located" required></textarea>
+        </div>
+
+        <button type="submit" class="btn primary">Submit issue</button>
+      </form>
+    </section>
+
+    <section class="panel filter-panel">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="category-filter">Filter by category</label>
+          <select id="category-filter">
+            <option value="All">All categories</option>
+            <option>Water</option>
+            <option>Electricity</option>
+            <option>Infrastructure</option>
+            <option>Cleanliness</option>
+          </select>
+        </div>
+
+        <div class="summary">
+          <span id="total-count">0 issues reported</span>
+        </div>
+      </div>
+
+      <div class="filter-row filter-controls">
+        <div class="search-group">
+          <label for="search-input">Search issues</label>
+          <div class="search-input-wrap">
+            <input id="search-input" type="search" placeholder="Search by title, description, or category" />
+          </div>
+        </div>
+
+        <div class="sort-group">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="topVotes">Top support</option>
+            <option value="newest">Most recent</option>
+            <option value="resolved">Resolved first</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-chips" aria-label="Quick category filters">
+        <button type="button" class="chip active" data-filter="All">All</button>
+        <button type="button" class="chip" data-filter="Water">Water</button>
+        <button type="button" class="chip" data-filter="Electricity">Electricity</button>
+        <button type="button" class="chip" data-filter="Infrastructure">Infrastructure</button>
+        <button type="button" class="chip" data-filter="Cleanliness">Cleanliness</button>
+      </div>
+    </section>
+
+    <section class="panel board-panel">
+      <div class="panel-header">
+        <h2>Issue board</h2>
+        <p>Support the most urgent campus reports and see what has already been solved.</p>
+      </div>
+      <div id="board" class="board-grid"></div>
+    </section>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>
